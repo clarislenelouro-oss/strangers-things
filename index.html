@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stranger Things</title>
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --red: #e50914;
+      --red-soft: #ff3344;
+      --text: #e6e6e6;
+      --accent: #9aa0a6;
+    }
+
+    /* Reset básico */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+    /* Container principal */
+    .wrap {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* Cabeçalho com efeito neon */
+    header {
+      padding: 48px 24px 16px;
+      text-align: center;
+      position: relative;
+    }
+    .title {
+      font-size: clamp(40px, 8vw, 96px);
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: var(--red);
+      text-shadow:
+        0 0 6px rgba(229, 9, 20, 0.6),
+        0 0 16px rgba(229, 9, 20, 0.5),
+        0 0 32px rgba(229, 9, 20, 0.35);
+      animation: flicker 3.5s infinite;
+    }
+
+    /* Subtítulo */
+    .subtitle {
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: clamp(14px, 2.4vw, 18px);
+    }
+
+    /* Efeito de lâmpadas/guirlanda */
+    .lights {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 0 8px;
+    }
+    .bulb {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #ffd54f;
+      box-shadow: 0 0 10px rgba(255, 213, 79, 0.9);
+      opacity: 0.8;
+      animation: glow 2.4s infinite ease-in-out;
+    }
+    .bulb:nth-child(3n) { background: #64ffda; box-shadow: 0 0 10px rgba(100, 255, 218, 0.9); animation-delay: .5s; }
+    .bulb:nth-child(2n) { background: #ff8a80; box-shadow: 0 0 10px rgba(255, 138, 128, 0.9); animation-delay: 1s; }
+
+    /* Conteúdo */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px;
+      line-height: 1.65;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all .2s ease;
+    }
+    .btn:hover {
+      background: rgba(229, 9, 20, 0.12);
+      box-shadow: 0 0 12px rgba(229, 9, 20, 0.3);
+    }
+
+    /* Seção The Upside Down (invertida) */
+    .upside-down {
+      margin-top: 36px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .upside-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--red-soft);
+      margin: 16px 16px 8px;
+    }
+    .mirror {
+      transform: rotate(180deg);
+      opacity: 0.75;
+      filter: blur(0.6px) contrast(105%);
+      background: radial-gradient(ellipse at center, rgba(229, 9, 20, 0.12) 0%, rgba(0,0,0,0.6) 60%), url('') center/cover no-repeat;
+      padding: 16px;
+    }
+    .mirror p { color: #cfcfcf; }
+
+    /* Rodapé */
+    footer {
+      padding: 20px;
+      text-align: center;
+      color: #8c8f94;
+      font-size: 14px;
+    }
+
+    /* Animações */
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 100% { opacity: 1; }
+      20% { opacity: 0.75; }
+      22% { opacity: 0.6; }
+      35% { text-shadow:
+        0 0 3px rgba(229, 9, 20, 0.5),
+        0 0 10px rgba(229, 9, 20, 0.35),
+        0 0 20px rgba(229, 9, 20, 0.25); }
+    }
+    @keyframes glow {
+      0% { opacity: 0.6; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-1px); }
+      100% { opacity: 0.6; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">STRANGER THINGS</div>
+      <div class="subtitle">O Mundo Invertido espera por você.</div>
+      <div class="lights">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid">
+        <section class="card">
+          <h2>Episódios e mistérios</h2>
+          <p>Amizades, desaparecimentos e segredos do governo — tudo conectado ao Laboratório de Hawkins e ao Mundo Invertido.</p>
+          <a class="btn" href="#upside">Explorar o Mundo Invertido</a>
+        </section>
+
+        <section class="card">
+          <h2>Personagens</h2>
+          <p>Onze, Mike, Dustin, Lucas e Will enfrentam criaturas e medos que vão muito além da realidade.</p>
+          <a class="btn" href="#">Ver mais</a>
+           <img src="https://recreio.com.br/wp-content/uploads/2025/10/Stranger-Things-5-800x450.jpg" alt="Stranger-Things-5-800x450">
+        </a>
+          </section>
+      
+        
+      </div>
+
+     
